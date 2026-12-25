@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>¡Te regalaron +35 tokens en Cacao Shorts!</title>
+  <meta name="description" content="Abre esta invitación en Cacao Shorts, usa el código de tu amigo y gana +35 tokens gratis al completar 3 episodios.">
+  <link rel="canonical" href="https://cacaoshorts.github.io/invite/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="🎁 ¡Te regalaron +35 tokens en Cacao Shorts!">
+  <meta property="og:description" content="Mira microseries adictivas en vertical. Entra con este enlace y gana +35 tokens gratis al ver 3 episodios.">
+  <meta property="og:url" content="https://cacaoshorts.github.io/invite/">
+  <meta property="og:image" content="https://cacaoshorts.github.io/la-furgoneta/og-cover.jpg">
+  <meta name="theme-color" content="#090807">
+  <style>
+    :root {
+      --bg: #090807;
+      --card: #16110e;
+      --gold: #f5c86b;
+      --gold-soft: rgba(245, 200, 107, 0.28);
+      --text: #f7f4ef;
+      --muted: #c6beb4;
+      --cta-start: #ee483a;
+      --cta-end: #cf2822;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(245, 200, 107, 0.22), transparent 55%),
+        radial-gradient(circle at 80% 75%, rgba(232, 69, 60, 0.16), transparent 50%),
+        linear-gradient(180deg, #19110d 0%, #090807 70%);
+      z-index: -1;
+    }
+    .wrap {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 24px 18px 40px;
+      text-align: center;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img { width: 44px; height: 44px; object-fit: contain; }
+    .brand-text { text-align: left; }
+    .brand-name { display: block; font-size: 16px; font-weight: 800; letter-spacing: 0.08em; }
+    .brand-sub { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; color: var(--gold); }
+    .gift-card {
+      background: linear-gradient(155deg, #2d140d 0%, #15100d 65%);
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), 0 0 36px rgba(245, 200, 107, 0.14);
+    }
+    .pill-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(245, 200, 107, 0.16);
+      border: 1px solid rgba(245, 200, 107, 0.5);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 26px; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+    .lead { font-size: 15px; color: var(--muted); margin-bottom: 18px; }
+    .code-box {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px dashed rgba(245, 200, 107, 0.55);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .code-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .code-value {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      margin-bottom: 10px;
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(245, 200, 107, 0.14);
+      border: 1px solid rgba(245, 200, 107, 0.45);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--cta-start), var(--cta-end));
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(232, 69, 60, 0.42);
+      border: 1px solid rgba(255, 224, 196, 0.35);
+      margin-bottom: 10px;
+    }
+    .secondary-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .steps {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+    }
+    .steps h2 { font-size: 14px; font-weight: 800; color: var(--gold); margin-bottom: 10px; }
+    .steps ol { padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .steps li { margin-bottom: 6px; }
+    .hidden { display: none; }
+    footer {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #968e84;
+    }
+    footer a { color: #c6beb4; text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <main class="wrap">
+    <a class="brand" href="../">
+      <img src="../la-furgoneta/logo.png" alt="Logo de Cacao Shorts" width="44" height="44">
+      <span class="brand-text">
+        <span class="brand-name">CACAO SHORTS</span>
+        <span class="brand-sub">MICROSERIES EN VERTICAL</span>
+      </span>
+    </a>
+
+    <section class="gift-card">
+      <span class="pill-badge">🎁 BONO DE BIENVENIDA · +35 TOKENS</span>
+      <h1>¡Te invitaron a Cacao Shorts!</h1>
+      <p class="lead">
+        Abre la app con este enlace o usa el código de tu amigo para ganar <strong>+35 tokens gratis</strong> al completar 3 episodios (los primeros 5 de cada serie son gratis).
+      </p>
+
+      <div id="code-box" class="code-box hidden">
+        <div class="code-label">Código de invitación</div>
+        <div id="code-value" class="code-value"></div>
+        <button id="copy-btn" type="button" class="copy-btn">Copiar código</button>
+      </div>
+
+      <a id="open-app-btn" class="cta" href="https://play.google.com/store/apps/details?id=com.cacaoshorts.app">
+        ▶ Abrir en Cacao Shorts y reclamar
+      </a>
+      <a id="play-store-btn" class="secondary-cta" href="https://play.google.com/store/apps/details?id=com.cacaoshorts.app">
+        Descargar gratis en Google Play
+      </a>
+    </section>
+
+    <section class="steps">
+      <h2>¿Cómo recibes tus +35 tokens?</h2>
+      <ol>
+        <li>Toca <strong>Abrir en Cacao Shorts</strong> (si no la tienes, se abrirá Google Play para instalarla gratis).</li>
+        <li>Entra a la pestaña <strong>Tokens</strong> y aplica el código de tu amigo.</li>
+        <li>Completa 3 episodios gratuitos y recibe <strong>+35 tokens</strong> automáticamente en tu cuenta.</li>
+      </ol>
+    </section>
+
+    <footer>
+      <a href="../privacy/">Privacidad</a>
+      <a href="../terms/">Términos</a>
+      <a href="../support/">Soporte</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var raw = (params.get('ref') || params.get('code') || '').trim().toUpperCase();
+      var valid = /^[A-Z0-9]{6,16}$/.test(raw) ? raw : '';
+      var playBase = 'https://play.google.com/store/apps/details?id=com.cacaoshorts.app';
+      var playUrl = valid
+        ? playBase + '&referrer=' + encodeURIComponent('ref_code=' + valid)
+        : playBase;
+
+      var openBtn = document.getElementById('open-app-btn');
+      var playBtn = document.getElementById('play-store-btn');
+      playBtn.href = playUrl;
+
+      if (valid) {
+        var box = document.getElementById('code-box');
+        var val = document.getElementById('code-value');
+        var copyBtn = document.getElementById('copy-btn');
+        val.textContent = valid;
+        box.classList.remove('hidden');
+
+        var isAndroid = /Android/i.test(navigator.userAgent || '');
+        var intentUrl =
+          'intent://referral?code=' + encodeURIComponent(valid) +
+          '#Intent;scheme=cacaoshorts;package=com.cacaoshorts.app;S.browser_fallback_url=' +
+          encodeURIComponent(playUrl) + ';end';
+        openBtn.href = isAndroid ? intentUrl : ('cacaoshorts://referral?code=' + encodeURIComponent(valid));
+
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(valid).then(function () {
+              copyBtn.textContent = '✓ Código copiado';
+            });
+          } else {
+            copyBtn.textContent = valid;
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
