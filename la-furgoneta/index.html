@@ -207,10 +207,24 @@
       ¿Lograrán escapar a tiempo y llegar a España antes de Navidad? Descubre la historia completa solo en <strong>Cacao Shorts</strong>.
     </p>
 
-    <a class="cta" href="https://play.google.com/store/apps/details?id=com.cacaoshorts.app&amp;referrer=utm_source%3Dmeta_ads%26utm_medium%3Dlanding%26utm_campaign%3Dla_furgoneta_ep08">
+    <a id="play-cta" class="cta" href="https://play.google.com/store/apps/details?id=com.cacaoshorts.app&amp;referrer=utm_source%3Dmeta_ads%26utm_medium%3Dlanding%26utm_campaign%3Dla_furgoneta_ep08">
       <span aria-hidden="true">&#9654;</span>
       <span>Descargar gratis en Google Play</span>
     </a>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var src = params.get('utm_source');
+        if (!src) return;
+        var med = params.get('utm_medium') || 'landing';
+        var cmp = params.get('utm_campaign') || 'la_furgoneta_ep08';
+        var ref = 'utm_source=' + encodeURIComponent(src) + '&utm_medium=' + encodeURIComponent(med) + '&utm_campaign=' + encodeURIComponent(cmp);
+        var cta = document.getElementById('play-cta');
+        if (cta) {
+          cta.href = 'https://play.google.com/store/apps/details?id=com.cacaoshorts.app&referrer=' + encodeURIComponent(ref);
+        }
+      })();
+    </script>
     <p class="sub-cta">App oficial para Android &middot; Empieza a ver al instante sin tarjeta</p>
 
     <section class="card" aria-label="Sinopsis de la serie">
