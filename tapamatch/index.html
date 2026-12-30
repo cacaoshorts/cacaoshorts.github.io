@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tapa Match — Juego Oficial de Cacao Shorts</title>
+  <meta name="description" content="Ordena las 5 filas de tapitas de colores antes que tu rival. 50 Niveles, PvP Online 1 vs 1, 2 Jugadores Cara a Cara, Reto Diario y Ruleta. Gratis en Android." />
+  <meta property="og:title" content="Tapa Match — Ordena las 30 tapitas antes que tu rival" />
+  <meta property="og:description" content="50 niveles en 5 mundos, PvP Online 1 vs 1 en vivo y 2 Jugadores Cara a Cara en el mismo teléfono. Gratis en Google Play." />
+  <meta property="og:image" content="https://cacaoshorts.github.io/tapamatch/assets/feature_graphic_1024x500.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./assets/icon_512.png" />
+  <style>
+    :root {
+      --bg-top: #f6efe2;
+      --bg-bot: #e7d7bf;
+      --card: #fffaf2;
+      --border: #dcc7aa;
+      --dark: #3a251b;
+      --muted: #5d4037;
+      --orange: #e65100;
+      --gold: #ffb300;
+      --blue: #1e88e5;
+      --green: #2e7d32;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top), var(--bg-bot));
+      color: var(--dark);
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+    .hero {
+      text-align: center;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 26px;
+      padding: 28px 22px;
+      box-shadow: 0 12px 32px rgba(58, 37, 27, 0.10);
+    }
+    .app-icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 8px 20px rgba(58, 37, 27, 0.18);
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #fff3c4;
+      color: var(--dark);
+      font-size: 0.82rem;
+      font-weight: 800;
+      border: 1px solid var(--gold);
+    }
+    h1 {
+      margin: 10px 0 6px;
+      font-size: 2.2rem;
+      letter-spacing: 0.5px;
+    }
+    .tagline {
+      margin: 0 auto 20px;
+      max-width: 520px;
+      color: var(--muted);
+      font-size: 1.04rem;
+      line-height: 1.5;
+    }
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 20px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.96; }
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(230, 81, 0, 0.28);
+    }
+    .btn-beta {
+      background: var(--dark);
+      color: var(--gold);
+      border: 2px solid var(--gold);
+    }
+    .bonus-note {
+      margin-top: 14px;
+      font-size: 0.88rem;
+      color: var(--green);
+      font-weight: 700;
+    }
+    h2 {
+      margin: 30px 0 12px;
+      font-size: 1.25rem;
+      text-align: center;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .feat-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .feat-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: var(--orange);
+    }
+    .feat-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 18px;
+      border: 2px solid var(--dark);
+      box-shadow: 0 6px 16px rgba(58, 37, 27, 0.14);
+    }
+    .socials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 14px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .social-link:hover { border-color: var(--orange); }
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+    footer a {
+      color: var(--orange);
+      font-weight: 700;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <img class="app-icon" src="./assets/icon_512.png" alt="Ícono de Tapa Match" />
+      <div><span class="badge">🍫 Cacao Shorts · Juego Gratis para Android</span></div>
+      <h1>TAPA MATCH</h1>
+      <p class="tagline">
+        Ordena las 5 filas de 6 tapitas de colores antes que tu rival.
+        Reta a la IA, conquista 50 niveles o compite en vivo contra tus amigos.
+      </p>
+
+      <div class="cta-stack">
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.cacaoshorts.tapamatch" target="_blank" rel="noopener">
+          📲 Descargar en Google Play
+        </a>
+        <a class="btn btn-beta" href="https://play.google.com/apps/testing/com.cacaoshorts.tapamatch" target="_blank" rel="noopener">
+          🧪 Unirse a la Prueba Cerrada (Acceso Anticipado)
+        </a>
+      </div>
+      <p class="bonus-note">🎁 Regístrate con Google dentro del juego y recibe +150 monedas, +2 pistas y +1 Intercambio Mágico.</p>
+    </section>
+
+    <h2>¿Qué incluye Tapa Match?</h2>
+    <section class="features">
+      <div class="feat-card">
+        <h3>🗺️ Modo Aventura (50 Niveles)</h3>
+        <p>5 mundos con estrellas, límites de movimientos, contrarreloj, tapitas congeladas 🧊, fijas 🔒 y Jefes.</p>
+      </div>
+      <div class="feat-card">
+        <h3>⚔️ PvP Online 1 vs 1</h3>
+        <p>Partida rápida o sala privada por código con mesas de monedas, tablero rival en vivo y emotes rápidos.</p>
+      </div>
+      <div class="feat-card">
+        <h3>👥 2 Jugadores Cara a Cara</h3>
+        <p>Coloca el teléfono en la mesa entre ambos: pantalla dividida frente a frente sin necesitar internet.</p>
+      </div>
+      <div class="feat-card">
+        <h3>🎡 Ruleta, Reto Diario y Ligas</h3>
+        <p>Premios de 7 días, misiones diarias, 16 logros, 6 ligas de trofeos, avatares y 5 temas del cartón.</p>
+      </div>
+    </section>
+
+    <h2>Capturas del Juego</h2>
+    <section class="gallery">
+      <img src="./assets/screenshot_1_gameplay_ai.png" alt="Gameplay 1 vs IA" />
+      <img src="./assets/screenshot_2_two_players.png" alt="Modo 2 Jugadores Cara a Cara" />
+      <img src="./assets/screenshot_3_menu.png" alt="Menú Principal de Tapa Match" />
+      <img src="./assets/screenshot_4_victory.png" alt="Pantalla de Victoria" />
+    </section>
+
+    <h2>Síguenos y Contáctanos</h2>
+    <!-- Reemplaza los enlaces # con tus URLs reales en cuanto crees cada red social -->
+    <section class="socials">
+      <a class="social-link" href="https://instagram.com/tapamatchgame" target="_blank" rel="noopener">📸 Instagram</a>
+      <a class="social-link" href="https://tiktok.com/@tapamatchgame" target="_blank" rel="noopener">🎵 TikTok</a>
+      <a class="social-link" href="https://youtube.com/@cacaoshorts" target="_blank" rel="noopener">▶️ YouTube</a>
+      <a class="social-link" href="https://facebook.com/tapamatchgame" target="_blank" rel="noopener">📘 Facebook</a>
+      <a class="social-link" href="mailto:support.cacaoshorts@gmail.com">📧 Soporte</a>
+    </section>
+
+    <footer>
+      <div>
+        <a href="https://cacaoshorts.github.io/tapamatch-privacy/">Política de Privacidad</a> ·
+        <a href="https://cacaoshorts.github.io/tapamatch-privacy/terms.html">Términos y Condiciones</a> ·
+        <a href="https://cacaoshorts.github.io/tapamatch-privacy/delete-account.html">Eliminar Cuenta</a>
+      </div>
+      <div>© 2026 Cacao Shorts · Soporte: <a href="mailto:support.cacaoshorts@gmail.com">support.cacaoshorts@gmail.com</a></div>
+    </footer>
+  </div>
+</body>
+</html>
