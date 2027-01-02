@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tapa Match — Juego Oficial de Cacao Shorts</title>
-  <meta name="description" content="Ordena las 5 filas de tapitas de colores antes que tu rival. 50 Niveles, PvP Online 1 vs 1, 2 Jugadores Cara a Cara, Reto Diario y Ruleta. Gratis en Android." />
+  <meta name="description" content="Ordena las 5 filas de 6 tapitas antes que tu rival. 60 Niveles en 6 Mundos, Modo Patrón, PvP Online 1 vs 1, Top Global, 2 Jugadores Cara a Cara, Gemas, Tema Oscuro y Tutorial interactivo. Gratis en Android." />
   <meta property="og:title" content="Tapa Match — Ordena las 30 tapitas antes que tu rival" />
-  <meta property="og:description" content="50 niveles en 5 mundos, PvP Online 1 vs 1 en vivo y 2 Jugadores Cara a Cara en el mismo teléfono. Gratis en Google Play." />
+  <meta property="og:description" content="60 niveles en 6 mundos con Hielo, Misterio y Bombas, Modo Patrón, PvP Online 1 vs 1, Top Global y 2 Jugadores Cara a Cara. Gratis en Google Play." />
   <meta property="og:image" content="https://cacaoshorts.github.io/tapamatch/assets/feature_graphic_1024x500.png" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="./assets/icon_512.png" />
@@ -15,13 +15,33 @@
       --bg-top: #f6efe2;
       --bg-bot: #e7d7bf;
       --card: #fffaf2;
+      --card-soft: #fff3c4;
       --border: #dcc7aa;
       --dark: #3a251b;
       --muted: #5d4037;
       --orange: #e65100;
       --gold: #ffb300;
       --blue: #1e88e5;
+      --pink: #c2185b;
       --green: #2e7d32;
+      --cyan: #00838f;
+      --shadow: rgba(58, 37, 27, 0.11);
+    }
+    body.dark {
+      --bg-top: #141622;
+      --bg-bot: #0c0d14;
+      --card: #1d2030;
+      --card-soft: #2b2518;
+      --border: #383e57;
+      --dark: #f5f2eb;
+      --muted: #b8c0d8;
+      --orange: #ff7043;
+      --gold: #ffc107;
+      --blue: #42a5f5;
+      --pink: #ec407a;
+      --green: #66bb6a;
+      --cyan: #26c6da;
+      --shadow: rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; }
     body {
@@ -30,33 +50,87 @@
       background: linear-gradient(180deg, var(--bg-top), var(--bg-bot));
       color: var(--dark);
       min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
     }
     .wrap {
-      max-width: 780px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 28px 18px 48px;
+      padding: 20px 18px 54px;
     }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .theme-btn {
+      appearance: none;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--dark);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 3px 10px var(--shadow);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .theme-btn:hover { transform: translateY(-1px); border-color: var(--orange); }
+
     .hero {
       text-align: center;
       background: var(--card);
       border: 2px solid var(--border);
-      border-radius: 26px;
-      padding: 28px 22px;
-      box-shadow: 0 12px 32px rgba(58, 37, 27, 0.10);
+      border-radius: 28px;
+      padding: 30px 22px;
+      box-shadow: 0 14px 36px var(--shadow);
     }
     .app-icon {
-      width: 112px;
-      height: 112px;
+      width: 114px;
+      height: 114px;
       border-radius: 26px;
       border: 3px solid var(--gold);
-      box-shadow: 0 8px 20px rgba(58, 37, 27, 0.18);
+      box-shadow: 0 8px 22px rgba(58, 37, 27, 0.22);
     }
+    .cap-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 14px auto 0;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ddc39a, #b89463);
+      border: 2px solid var(--gold);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.22);
+    }
+    .cap {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2.5px dashed rgba(255, 255, 255, 0.45);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.30), inset 0 2px 4px rgba(255, 255, 255, 0.55);
+    }
+    .cap-r { background: radial-gradient(circle at 30% 30%, #ff6b6b, #d32f2f); }
+    .cap-b { background: radial-gradient(circle at 30% 30%, #64b5f6, #1565c0); }
+    .cap-g { background: radial-gradient(circle at 30% 30%, #81c784, #2e7d32); }
+    .cap-y { background: radial-gradient(circle at 30% 30%, #fff176, #f9a825); }
+    .cap-p { background: radial-gradient(circle at 30% 30%, #ba68c8, #6a1b9a); }
+
     .badge {
       display: inline-block;
       margin-top: 12px;
       padding: 5px 14px;
       border-radius: 999px;
-      background: #fff3c4;
+      background: var(--card-soft);
       color: var(--dark);
       font-size: 0.82rem;
       font-weight: 800;
@@ -64,21 +138,21 @@
     }
     h1 {
       margin: 10px 0 6px;
-      font-size: 2.2rem;
-      letter-spacing: 0.5px;
+      font-size: 2.35rem;
+      letter-spacing: 1px;
     }
     .tagline {
-      margin: 0 auto 20px;
-      max-width: 520px;
+      margin: 0 auto 22px;
+      max-width: 560px;
       color: var(--muted);
-      font-size: 1.04rem;
-      line-height: 1.5;
+      font-size: 1.03rem;
+      line-height: 1.55;
     }
     .cta-stack {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-width: 400px;
+      max-width: 420px;
       margin: 0 auto;
     }
     .btn {
@@ -97,34 +171,70 @@
     .btn-primary {
       background: var(--orange);
       color: #fff;
-      box-shadow: 0 6px 16px rgba(230, 81, 0, 0.28);
+      box-shadow: 0 6px 18px rgba(230, 81, 0, 0.30);
     }
     .btn-beta {
-      background: var(--dark);
+      background: #2b1a12;
       color: var(--gold);
       border: 2px solid var(--gold);
     }
-    .bonus-note {
-      margin-top: 14px;
+    .bonus-pill {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 9px 15px;
+      border-radius: 14px;
+      background: var(--card-soft);
+      border: 1.5px solid var(--gold);
       font-size: 0.88rem;
-      color: var(--green);
+      color: var(--dark);
       font-weight: 700;
+      line-height: 1.4;
     }
+
     h2 {
-      margin: 30px 0 12px;
-      font-size: 1.25rem;
+      margin: 34px 0 14px;
+      font-size: 1.32rem;
       text-align: center;
     }
-    .features {
+
+    .steps {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .step-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+    .step-num {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #fff;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .step-card h3 { margin: 0 0 5px; font-size: 0.98rem; }
+    .step-card p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
       gap: 12px;
     }
     .feat-card {
       background: var(--card);
       border: 1.5px solid var(--border);
       border-radius: 18px;
-      padding: 16px;
+      padding: 17px;
+      box-shadow: 0 4px 14px var(--shadow);
     }
     .feat-card h3 {
       margin: 0 0 6px;
@@ -135,25 +245,46 @@
       margin: 0;
       font-size: 0.9rem;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.48;
     }
+
+    .new-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--pink);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 900;
+      vertical-align: middle;
+      letter-spacing: 0.4px;
+    }
+
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 12px;
       margin-top: 12px;
     }
     .gallery img {
       width: 100%;
-      border-radius: 18px;
-      border: 2px solid var(--dark);
-      box-shadow: 0 6px 16px rgba(58, 37, 27, 0.14);
+      border-radius: 20px;
+      border: 2px solid var(--border);
+      box-shadow: 0 8px 20px var(--shadow);
+      display: block;
+    }
+
+    .socials-note {
+      text-align: center;
+      margin: -6px 0 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
     }
     .socials {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
-      margin-top: 12px;
     }
     .social-link {
       display: flex;
@@ -166,16 +297,18 @@
       border-radius: 14px;
       color: var(--dark);
       text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
+      font-weight: 800;
+      font-size: 0.94rem;
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
-    .social-link:hover { border-color: var(--orange); }
+    .social-link:hover { border-color: var(--orange); transform: translateY(-1px); }
+
     footer {
-      margin-top: 34px;
+      margin-top: 38px;
       text-align: center;
       font-size: 0.86rem;
       color: var(--muted);
-      line-height: 1.8;
+      line-height: 1.9;
     }
     footer a {
       color: var(--orange);
@@ -187,13 +320,28 @@
 </head>
 <body>
   <div class="wrap">
+    <nav class="topbar">
+      <div class="brand-mini">🍫 Cacao Shorts · Oficial</div>
+      <button id="themeToggle" class="theme-btn" type="button">🌙 Tema Oscuro</button>
+    </nav>
+
     <section class="hero">
-      <img class="app-icon" src="./assets/icon_512.png" alt="Ícono de Tapa Match" />
-      <div><span class="badge">🍫 Cacao Shorts · Juego Gratis para Android</span></div>
+      <img class="app-icon" src="./assets/icon_512.png" alt="Ícono oficial de Tapa Match" />
+      <div>
+        <div class="cap-strip" aria-hidden="true">
+          <span class="cap cap-r"></span>
+          <span class="cap cap-b"></span>
+          <span class="cap cap-g"></span>
+          <span class="cap cap-y"></span>
+          <span class="cap cap-p"></span>
+        </div>
+      </div>
+      <div><span class="badge">✨ Nueva Versión 2.9 · Gratis para Android · Solo ~11 MB</span></div>
       <h1>TAPA MATCH</h1>
       <p class="tagline">
         Ordena las 5 filas de 6 tapitas de colores antes que tu rival.
-        Reta a la IA, conquista 50 niveles o compite en vivo contra tus amigos.
+        Conquista <strong>60 niveles en 6 mundos</strong>, copia tableros en <strong>Modo Patrón</strong>
+        o compite en vivo en <strong>PvP Online 1 vs 1</strong> y el <strong>Top Global</strong>.
       </p>
 
       <div class="cta-stack">
@@ -204,44 +352,74 @@
           🧪 Unirse a la Prueba Cerrada (Acceso Anticipado)
         </a>
       </div>
-      <p class="bonus-note">🎁 Regístrate con Google dentro del juego y recibe +150 monedas, +2 pistas y +1 Intercambio Mágico.</p>
+      <div class="bonus-pill">
+        🎁 Regístrate con <strong>Google</strong> dentro del juego y recibe
+        <strong>+150 🪙, +10 💎, +2 💡 y +1 ✨</strong> al instante + acceso al Top Global.
+      </div>
     </section>
 
-    <h2>¿Qué incluye Tapa Match?</h2>
+    <h2>¿Cómo se juega en 10 segundos?</h2>
+    <section class="steps">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Desliza o toca 2 tapitas</h3>
+        <p>Intercambia tapitas vecinas (arriba, abajo o a los lados). ¡Nuestra mano animada te guía en vivo en tu primera partida!</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Arma 5 filas de color</h3>
+        <p>Junta 6 tapitas del mismo color en cada fila horizontal (o copia el modelo exacto en Modo Patrón) y activa Combos con confeti.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Supera obstáculos y rivales</h3>
+        <p>Rompe ❄️ Hielo, descubre ❓ Misterio, desactiva 💣 Bombas y derrota a la IA o a jugadores reales en vivo.</p>
+      </div>
+    </section>
+
+    <h2>Todo lo que incluye Tapa Match</h2>
     <section class="features">
       <div class="feat-card">
-        <h3>🗺️ Modo Aventura (50 Niveles)</h3>
-        <p>5 mundos con estrellas, límites de movimientos, contrarreloj, tapitas congeladas 🧊, fijas 🔒 y Jefes.</p>
+        <h3>🗺️ Modo Aventura 2.0 (60 Niveles) <span class="new-tag">NUEVO</span></h3>
+        <p>6 mundos en un mapa serpenteante con <strong>cofres cada 5 niveles</strong>, ❄️ Hielo, ❓ Misterio, 💣 Bombas, 🔒 Tapitas fijas, ⏱️ Contrarreloj, Combos rápidos y Jefes.</p>
       </div>
       <div class="feat-card">
-        <h3>⚔️ PvP Online 1 vs 1</h3>
-        <p>Partida rápida o sala privada por código con mesas de monedas, tablero rival en vivo y emotes rápidos.</p>
+        <h3>🎯 Modo Patrón · Copia el Tablero <span class="new-tag">NUEVO</span></h3>
+        <p>Deja tu cartón idéntico al tablero modelo de arriba. Cada tapita en su casilla exacta brilla con borde verde hasta completar las 30/30.</p>
+      </div>
+      <div class="feat-card">
+        <h3>🏆 Top Global, Ligas y Gemas 💎 <span class="new-tag">NUEVO</span></h3>
+        <p>Podio Top 50 mundial y Ranking de Amigos, 6 Ligas de trofeos, avatares, marcos desbloqueables y tienda de Gemas y Monedas.</p>
+      </div>
+      <div class="feat-card">
+        <h3>⚔️ PvP Online 1 vs 1 en Vivo</h3>
+        <p>Partida rápida o sala privada por código de WhatsApp, mesas de apuesta en monedas, tablero rival en directo y emotes rápidos.</p>
       </div>
       <div class="feat-card">
         <h3>👥 2 Jugadores Cara a Cara</h3>
-        <p>Coloca el teléfono en la mesa entre ambos: pantalla dividida frente a frente sin necesitar internet.</p>
+        <p>Coloca el teléfono en la mesa entre ambos: pantalla dividida a 180° en tiempo real o por turnos, sin necesitar internet.</p>
       </div>
       <div class="feat-card">
-        <h3>🎡 Ruleta, Reto Diario y Ligas</h3>
-        <p>Premios de 7 días, misiones diarias, 16 logros, 6 ligas de trofeos, avatares y 5 temas del cartón.</p>
+        <h3>🌙 Tema Oscuro, Ruleta y Tutorial <span class="new-tag">NUEVO</span></h3>
+        <p>Cambia a Tema Oscuro en 1 toque, aprende con el Tutorial interactivo y guía contextual <code>?</code>, gira la Ruleta diaria y gana invitando amigos.</p>
       </div>
     </section>
 
-    <h2>Capturas del Juego</h2>
+    <h2>Capturas Reales del Juego</h2>
     <section class="gallery">
-      <img src="./assets/screenshot_1_gameplay_ai.png" alt="Gameplay 1 vs IA" />
-      <img src="./assets/screenshot_2_two_players.png" alt="Modo 2 Jugadores Cara a Cara" />
-      <img src="./assets/screenshot_3_menu.png" alt="Menú Principal de Tapa Match" />
-      <img src="./assets/screenshot_4_victory.png" alt="Pantalla de Victoria" />
+      <img src="./assets/screenshot_1_gameplay_ai.png" alt="Partida 1 vs IA en Tapa Match" loading="lazy" />
+      <img src="./assets/screenshot_2_two_players.png" alt="Modo 2 Jugadores Cara a Cara" loading="lazy" />
+      <img src="./assets/screenshot_3_pvp.png" alt="PvP Online 1 vs 1 en Vivo" loading="lazy" />
+      <img src="./assets/screenshot_4_rewards.png" alt="Ruleta de la Suerte, Premios y Misiones" loading="lazy" />
     </section>
 
-    <h2>Síguenos y Contáctanos</h2>
-    <!-- Reemplaza los enlaces # con tus URLs reales en cuanto crees cada red social -->
+    <h2>Síguenos y Gana Monedas 🪙</h2>
+    <p class="socials-note">Entra desde el juego a nuestras redes oficiales para recibir <strong>+50 🪙</strong> por cada red (hasta +200 🪙).</p>
     <section class="socials">
-      <a class="social-link" href="https://instagram.com/tapamatchgame" target="_blank" rel="noopener">📸 Instagram</a>
-      <a class="social-link" href="https://tiktok.com/@tapa.match" target="_blank" rel="noopener">🎵 TikTok</a>
-      <a class="social-link" href="https://youtube.com/@TapaMatch" target="_blank" rel="noopener">▶️ YouTube</a>
-      <a class="social-link" href="https://facebook.com/tapamatch" target="_blank" rel="noopener">📘 Facebook</a>
+      <a class="social-link" href="https://www.instagram.com/tapamatchgame" target="_blank" rel="noopener">📸 Instagram</a>
+      <a class="social-link" href="https://www.tiktok.com/@tapa.match" target="_blank" rel="noopener">🎵 TikTok</a>
+      <a class="social-link" href="https://www.youtube.com/@TapaMatch" target="_blank" rel="noopener">▶️ YouTube</a>
+      <a class="social-link" href="https://www.facebook.com/tapamatch" target="_blank" rel="noopener">📘 Facebook</a>
       <a class="social-link" href="mailto:support.cacaoshorts@gmail.com">📧 Soporte</a>
     </section>
 
@@ -251,8 +429,26 @@
         <a href="https://cacaoshorts.github.io/tapamatch-privacy/terms.html">Términos y Condiciones</a> ·
         <a href="https://cacaoshorts.github.io/tapamatch-privacy/delete-account.html">Eliminar Cuenta</a>
       </div>
-      <div>© 2026 Cacao Shorts · Soporte: <a href="mailto:support.cacaoshorts@gmail.com">support.cacaoshorts@gmail.com</a></div>
+      <div>© 2026–2027 Cacao Shorts · Soporte: <a href="mailto:support.cacaoshorts@gmail.com">support.cacaoshorts@gmail.com</a></div>
     </footer>
   </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('themeToggle');
+      const saved = localStorage.getItem('tm_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      function apply(dark) {
+        document.body.classList.toggle('dark', dark);
+        btn.textContent = dark ? '☀️ Tema Claro' : '🌙 Tema Oscuro';
+      }
+      apply(saved ? saved === 'dark' : prefersDark);
+      btn.addEventListener('click', function () {
+        const next = !document.body.classList.contains('dark');
+        localStorage.setItem('tm_theme', next ? 'dark' : 'light');
+        apply(next);
+      });
+    })();
+  </script>
 </body>
 </html>
